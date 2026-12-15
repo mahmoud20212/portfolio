@@ -9,6 +9,7 @@
 }
 
 .qualification__button {
+    background: transparent;
     font-size: var(--h3-font-size);
     font-weight: var(--font-medium);
     color: var(--title-color);
@@ -31,8 +32,23 @@
 
 .qualification__sections {
     display: grid;
-    grid-template-columns: 0.5fr;
+    grid-template-columns: minmax(0, 680px);
     justify-content: center;
+}
+
+.qualification__sections [role="tabpanel"]:not([hidden]) {
+    animation: qualification-panel-in 350ms ease-out;
+}
+
+@keyframes qualification-panel-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .qualification__sections [role="tabpanel"]:not([hidden]) {
+        animation: none;
+    }
 }
 
 .qualification__content {
@@ -52,6 +68,27 @@
 .qualification__title {
     font-size: var(--normal-font-size);
     font-weight: var(--font-medium);
+}
+
+.qualification__entry {
+    min-width: 0;
+    padding-bottom: 2rem;
+}
+
+.qualification__details,
+.qualification__description {
+    font-size: var(--small-font-size);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+}
+
+.qualification__description {
+    margin-top: 0.75rem;
+}
+
+.qualification__button:focus-visible {
+    outline: 2px solid var(--title-color);
+    outline-offset: 4px;
 }
 
 .qualification__subtitle {

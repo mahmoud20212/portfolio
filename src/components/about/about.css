@@ -45,6 +45,64 @@
 }
 
 /*=============== BREAKPOINTS ===============*/
+.about__summary {
+    margin-bottom: var(--mb-2-5);
+}
+
+.about__summary .about__description {
+    margin-bottom: 1rem;
+}
+
+.about__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: transparent;
+    color: var(--title-color);
+    font-size: var(--small-font-size);
+    font-weight: var(--font-medium);
+}
+
+.about__toggle:focus-visible {
+    outline: 2px solid var(--title-color);
+    outline-offset: 4px;
+}
+
+.about__more {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows 350ms ease, opacity 250ms ease, visibility 350ms;
+}
+
+.about__more--expanded {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+}
+
+.about__more-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.about__toggle-icon {
+    display: inline-block;
+    transition: transform 350ms ease;
+}
+
+.about__toggle[aria-expanded="true"] .about__toggle-icon {
+    transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about__more,
+    .about__toggle-icon {
+        transition: none;
+    }
+}
+
 /* For large devices */
 @media screen and (max-width: 992px) {
     .about__container {

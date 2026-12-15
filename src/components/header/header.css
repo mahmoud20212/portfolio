@@ -33,8 +33,10 @@
     font-size: var(--small-font-size);
     color: var(--title-color);
     font-weight: var(--font-medium);
-    transition: .3s;
+    transition: color .3s;
 }
+
+.nav__close, .nav__toggle { background: transparent; }
 
 .nav__icon,
 .nav__close,
@@ -59,6 +61,8 @@
     .header {
         top: initial;
         bottom: 0;
+        z-index: calc(var(--z-fixed) + 1);
+        box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.15);
     }
 
     .nav {
@@ -67,19 +71,37 @@
 
     .nav__menu {
         position: fixed;
-        bottom: -100%;
+        z-index: 1;
+        bottom: 0;
+        visibility: hidden;
+        transform: translateY(110%);
         left: 0;
         width: 100%;
+        max-height: 100dvh;
+        overflow-y: auto;
         background-color: var(--body-color);
         padding: 2rem 1.5rem 4rem;
         box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.15);
         border-radius: 1.5rem 1.5rem 0 0;
-        transition: .3s;
+        transition: transform .3s, visibility .3s;
     }
 
     /* Show Menu */
     .show-menu {
-        bottom: 0;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .show-menu ~ .nav__actions,
+    .header--menu-open .nav__logo {
+        visibility: hidden;
+    }
+
+    /* Keep floating controls and the greeting out of the open menu. */
+    .header--menu-open ~ .whatsapp-float,
+    .header--menu-open ~ .scrollup,
+    .header--menu-open ~ .chatbot .chatbot__launcher {
+        display: none;
     }
 
     .nav__list {
@@ -95,12 +117,17 @@
     .nav__toggle {
         font-size: 1.1rem;
         cursor: pointer;
+        min-width: 44px;
+        min-height: 44px;
+        margin-inline-end: -12px;
     }
 
     .nav__close {
         position: absolute;
-        right: 1.3rem;
-        bottom: .5rem;
+        inset-inline-end: 0.75rem;
+        bottom: 0.25rem;
+        width: 44px;
+        height: 44px;
         font-size: 1.5rem;
         cursor: pointer;
         color: var(--title-color);
@@ -114,6 +141,10 @@
     .nav__close,
     .nav__toggle {
         display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .nav__menu { transition: none; }
     }
 }
 

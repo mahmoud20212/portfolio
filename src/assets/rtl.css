@@ -1,0 +1,67 @@
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav__language {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--title-color);
+  font-size: var(--small-font-size);
+  white-space: nowrap;
+}
+
+.nav__language[lang="ar"] { font-family: "Cairo Variable", sans-serif; }
+.nav__language:focus-visible { outline: 2px solid var(--title-color); outline-offset: 3px; }
+
+[dir="rtl"] .home__subtitle {
+  padding-left: 0;
+  padding-right: 5.4rem;
+}
+
+[dir="rtl"] .home__subtitle::before { left: auto; right: 0; }
+[dir="rtl"] .home__hand { margin-left: 0; margin-right: 0.4rem; }
+[dir="rtl"] .home__scroll { margin-left: 0; margin-right: 9.25rem; }
+[dir="rtl"] .home__scroll-name { margin-left: var(--mb-0-25); margin-right: 2px; }
+[dir="rtl"] .button__icon { margin-left: 0; margin-right: var(--mb-0-5); }
+[dir="rtl"] .about__description { padding: 0 0 0 4rem; }
+[dir="rtl"] .qualification__icon { margin-left: var(--mb-0-25); margin-right: 0; }
+[dir="rtl"] .qualification__line { transform: translate(-6px, -7px); }
+[dir="rtl"] .contact__form-tag { left: auto; right: 1.25rem; }
+[dir="rtl"] .contact__form-input { text-align: right; }
+[dir="rtl"] .contact__form-input[type="email"] { direction: ltr; text-align: left; }
+[dir="rtl"] .portfolio__features { padding-left: 0; padding-right: 1.25rem; }
+[dir="rtl"] .portfolio__dialog-layout { direction: ltr; }
+[dir="rtl"] .portfolio__dialog-details,
+[dir="rtl"] .portfolio__dialog-media { direction: rtl; }
+[dir="rtl"] .portfolio__cover { text-align: right; }
+[dir="rtl"] .portfolio__gallery-controls button i { rotate: 180deg; }
+[dir="rtl"] .portfolio__button-icon,
+[dir="rtl"] .services__button-icon,
+[dir="rtl"] .contact__button-icon { rotate: 180deg; }
+[dir="rtl"] .services__modal-close { right: auto; left: 1.5rem; }
+
+@media (max-width: 1100px) and (min-width: 769px) {
+  .nav__list { column-gap: 1rem; }
+  .nav { column-gap: 0.75rem; }
+}
+
+@media (max-width: 992px) {
+  [dir="rtl"] .home__subtitle { padding-right: 3.75rem; }
+  [dir="rtl"] .home__scroll { margin-right: 7.5rem; }
+  [dir="rtl"] .about__description { padding: 0 5rem; }
+}
+
+@media (max-width: 768px) {
+  [dir="rtl"] .about__description { padding: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

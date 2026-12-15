@@ -1,180 +1,62 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import "./services.css";
-
+const services = [{
+  title: "Web Development",
+  icon: "uil-arrow",
+  description: "Turn your idea into a website or platform built around your goals and easy for your customers to use.",
+  offers: ["Business websites, portfolios, and landing pages.", "Online stores, learning platforms, and service platforms.", "Custom systems and dashboards to manage your business.", "WordPress websites and improvements to existing sites.", "New features, performance improvements, and technical fixes."]
+}, {
+  title: "AI & Automation",
+  icon: "uil-robot",
+  description: "Save time and simplify everyday work with smart assistants and automations tailored to your business.",
+  offers: ["AI assistants and chatbots for customer support.", "Assistants that answer questions using your business information.", "Automation of repetitive tasks using n8n and Make.", "Connecting apps and services to keep your tools working together.", "Workflows for appointments, orders, notifications, and follow-ups."]
+}, {
+  title: "Video Editing & AI Content",
+  icon: "uil-video",
+  description: "Turn your ideas and footage into engaging visual content that tells your story and connects with your audience.",
+  offers: ["Video editing with CapCut and Adobe Premiere Pro.", "Short videos and reels for social media.", "AI-generated videos for creative and promotional content.", "AI-generated images tailored to your ideas.", "Captions, transitions, music, and sound for polished videos."]
+}];
 const Services = () => {
-    const [toggleState, setToggleState] = useState(0);
-
-    const toggleTab = (index) => {
-        setToggleState(index);
-    }
-    return (
-        <section className="services section" id="services">
-            <h2 className="section__title">Services</h2>
-            <span className="section__subtitle">What i offer</span>
-
+  const {
+    t
+  } = useTranslation();
+  const [activeService, setActiveService] = useState(null);
+  return <section className="services section">
+            <h2 className="section__title">{t("Services")}</h2>
+            <span className="section__subtitle">{t("How I can help")}</span>
             <div className="services__container container grid">
-                <div className="services__content">
-                    <div>
-                        <i className="uil uil-web-grid services__icon"></i>
-                        <h3 className="services__title">
-                            Product <br /> Designer
-                        </h3>
-                    </div>
-                    <span className="services__button" onClick={() => toggleTab(1)}>
-                        View More
-                        <i className="ui uil-arrow-right services__button-icon"></i>
-                    </span>
-                    <div className={toggleState === 1 ? "services__modal active-modal" : "services__modal"}>
-                        <div className="services__modal-content">
-                            <i onClick={() => toggleTab(0)} className="uil uil-times services__modal-close"></i>
-                            <h3 className="services__modal-title">Product Designer</h3>
-                            <p className="services__modal-description">
-                                I specialize in crafting user-centered, visually engaging digital experiences that enhance functionality and aesthetics. Let’s collaborate to bring your vision to life!
-                            </p>
-                            <ul className="services__modal-services grid">
-                                <li className="services__modal-service">
-                                    <i className="uil uil-check-circle services_modal-icon"></i>
-                                    <p className="services__modal-info">
-                                        I design intuitive and seamless <strong>user interfaces (UI).</strong>
-                                    </p>
-                                </li>
-                                <li className="services__modal-service">
-                                    <i className="uil uil-check-circle services_modal-icon"></i>
-                                    <p className="services__modal-info">
-                                        I create engaging <strong>user experiences (UX)</strong> with interactive elements.
-                                    </p>
-                                </li>
-                                <li className="services__modal-service">
-                                    <i className="uil uil-check-circle services_modal-icon"></i>
-                                    <p className="services__modal-info">
-                                    I develop responsive <strong>web pages</strong> with modern design principles.
-                                    </p>
-                                </li>
-                                <li className="services__modal-service">
-                                    <i className="uil uil-check-circle services_modal-icon"></i>
-                                    <p className="services__modal-info">
-                                    I help position and enhance <strong>your brand identity.</strong>
-                                    </p>
-                                </li>
-                                <li className="services__modal-service">
-                                    <i className="uil uil-check-circle services_modal-icon"></i>
-                                    <p className="services__modal-info">
-                                        I design high-quality <strong>mockups and prototypes</strong> for businesses.
-                                    </p>
-                                </li>
-                            </ul>
+                {services.map(({
+        title,
+        icon,
+        description,
+        offers
+      }, index) => <div className="services__content" key={title}>
+                        <div>
+                            <i className={`uil ${icon} services__icon`} aria-hidden="true"></i>
+                            <h3 className="services__title">{t(title)}</h3>
                         </div>
-                    </div>
-                </div>
-                <div className="services__content">
-                    <div>
-                        <i className="uil uil-arrow services__icon"></i>
-                        <h3 className="services__title">
-                            Web <br /> Development
-                        </h3>
-                    </div>
-                    <span className="services__button" onClick={() => toggleTab(2)}>
-                        View More
-                        <i className="ui uil-arrow-right services__button-icon"></i>
-                    </span>
-                    <div className={toggleState === 2 ? "services__modal active-modal" : "services__modal"}>
-                        <div className="services__modal-content">
-                            <i onClick={() => toggleTab(0)} className="uil uil-times services__modal-close"></i>
-                            <h3 className="services__modal-title">Web Development</h3>
-                            <p className="services__modal-description">
-                                I specialize in building fast, secure, and scalable web applications tailored to business needs. Let’s create a seamless digital experience together!
-                            </p>
-                            <ul className="services__modal-services grid">
-                                <li className="services__modal-service">
-                                    <i className="uil uil-check-circle services_modal-icon"></i>
-                                    <p className="services__modal-info">
-                                    I develop dynamic <strong>frontend and backend</strong> solutions.
-                                    </p>
-                                </li>
-                                <li className="services__modal-service">
-                                    <i className="uil uil-check-circle services_modal-icon"></i>
-                                    <p className="services__modal-info">
-                                        I optimize <strong>website performance</strong> for speed and efficiency.
-                                    </p>
-                                </li>
-                                <li className="services__modal-service">
-                                    <i className="uil uil-check-circle services_modal-icon"></i>
-                                    <p className="services__modal-info">
-                                        I build secure and scalable <strong>web applications.</strong>
-                                    </p>
-                                </li>
-                                <li className="services__modal-service">
-                                    <i className="uil uil-check-circle services_modal-icon"></i>
-                                    <p className="services__modal-info">
-                                        I integrate <strong>APIs and databases</strong> for seamless functionality.
-                                    </p>
-                                </li>
-                                <li className="services__modal-service">
-                                    <i className="uil uil-check-circle services_modal-icon"></i>
-                                    <p className="services__modal-info">
-                                        I ensure <strong>responsive and user-friendly</strong> designs.
-                                    </p>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div className="services__content">
-                    <div>
-                        <i className="uil uil-edit services__icon"></i>
-                        <h3 className="services__title">
-                            UI/UX <br /> Designer
-                        </h3>
-                    </div>
-                    <span className="services__button" onClick={() => toggleTab(3)}>
-                        View More
-                        <i className="ui uil-arrow-right services__button-icon"></i>
-                    </span>
-                    <div className={toggleState === 3 ? "services__modal active-modal" : "services__modal"}>
-                        <div className="services__modal-content">
-                            <i onClick={() => toggleTab(0)} className="uil uil-times services__modal-close"></i>
-                            <h3 className="services__modal-title">UI/UX Designer</h3>
-                            <p className="services__modal-description">
-                                I specialize in creating intuitive, user-friendly designs that enhance digital experiences and engagement. Let’s craft seamless and visually appealing interfaces together!
-                            </p>
-                            <ul className="services__modal-services grid">
-                                <li className="services__modal-service">
-                                    <i className="uil uil-check-circle services_modal-icon"></i>
-                                    <p className="services__modal-info">
-                                        I design <strong>clean and modern user interfaces (UI).</strong>
-                                    </p>
-                                </li>
-                                <li className="services__modal-service">
-                                    <i className="uil uil-check-circle services_modal-icon"></i>
-                                    <p className="services__modal-info">
-                                        I enhance <strong>user experiences (UX)</strong> with thoughtful interactions.
-                                    </p>
-                                </li>
-                                <li className="services__modal-service">
-                                    <i className="uil uil-check-circle services_modal-icon"></i>
-                                    <p className="services__modal-info">
-                                        I create <strong>wireframes, prototypes, and mockups.</strong>
-                                    </p>
-                                </li>
-                                <li className="services__modal-service">
-                                    <i className="uil uil-check-circle services_modal-icon"></i>
-                                    <p className="services__modal-info">
-                                        I focus on <strong>usability, accessibility, and responsiveness.</strong>
-                                    </p>
-                                </li>
-                                <li className="services__modal-service">
-                                    <i className="uil uil-check-circle services_modal-icon"></i>
-                                    <p className="services__modal-info">
-                                        I align designs with <strong>brand identity and business goals.</strong>
-                                    </p>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-}
+                        <button type="button" className="services__button" onClick={() => setActiveService(index)} aria-expanded={activeService === index}>{t("View More")}
 
+            <i className="uil uil-arrow-right services__button-icon" aria-hidden="true"></i>
+                        </button>
+                        <div className={activeService === index ? "services__modal active-modal" : "services__modal"}>
+                            <div className="services__modal-content" role="dialog" aria-modal="true" aria-labelledby={`service-title-${index}`}>
+                                <button type="button" onClick={() => setActiveService(null)} className="services__modal-close" aria-label={t("Close service details")}>
+                                    <i className="uil uil-times" aria-hidden="true"></i>
+                                </button>
+                                <h3 className="services__modal-title" id={`service-title-${index}`}>{t(title)}</h3>
+                                <p className="services__modal-description">{t(description)}</p>
+                                <ul className="services__modal-services grid">
+                                    {offers.map(offer => <li className="services__modal-service" key={offer}>
+                                            <i className="uil uil-check-circle services__modal-icon" aria-hidden="true"></i>
+                                            <p className="services__modal-info">{t(offer)}</p>
+                                        </li>)}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>)}
+            </div>
+        </section>;
+};
 export default Services;

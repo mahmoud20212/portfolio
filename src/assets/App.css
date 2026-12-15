@@ -1,5 +1,7 @@
-/*=============== GOOGLE FONTS ===============*/
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+@import "@fontsource/poppins/latin-400.css";
+@import "@fontsource/poppins/latin-500.css";
+@import "@fontsource/poppins/latin-600.css";
+@import "@fontsource-variable/cairo/index.css";
 
 /*=============== VARIABLES CSS ===============*/
 :root {
@@ -11,12 +13,12 @@
   --sat: 0%;
   --title-color: hsl(var(--hue), var(--sat), 20%);
   --title-color-dark: hsl(var(--hue), var(--sat), 0%);
-  --text-color: hsl(var(--hue), var(--sat), 46%);
+  --text-color: hsl(var(--hue), var(--sat), 42%);
   --body-color: hsl(var(--hue), var(--sat), 98%);
   --container-color: #fff;
 
   /*========== Font and typography ==========*/
-  --body-font: "Poppins", sans-serif;
+  --body-font: "Poppins", "Cairo Variable", sans-serif;
 
   /*.5rem = 8px | 1rem = 16px ...*/
   --big-font-size: 3.5rem;
@@ -50,6 +52,10 @@
   --z-modal: 1000;
 }
 
+html[lang="ar"] {
+  --body-font: "Cairo Variable", "Poppins", sans-serif;
+}
+
 /* Responsive typography */
 @media screen and (max-width: 992px) {
   :root {
@@ -72,6 +78,39 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+.section-placeholder {
+  min-height: 650px;
+}
+
+[data-deferred-section]:not([data-revealed="true"]) > section {
+  opacity: 0;
+}
+
+[data-deferred-section][data-revealed="true"] > section {
+  animation: section-reveal 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes section-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-deferred-section]:not([data-revealed="true"]) > section {
+    opacity: 1;
+  }
+
+  [data-deferred-section][data-revealed="true"] > section {
+    animation: none;
+  }
 }
 
 body,
@@ -105,7 +144,11 @@ a {
 button {
   cursor: pointer;
   border: none;
-  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 img {

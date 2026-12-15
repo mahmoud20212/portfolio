@@ -1,14 +1,18 @@
 .services__container {
-    grid-template-columns: repeat(3, 270px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     justify-content: center;
     column-gap: 1.8rem;
 }
 
 .services__content {
     position: relative;
+    border-radius: 1.25rem;
     border: 1px solid rgba(0, 0, 0, 0.1);
     background-color: var(--container-color);
-    padding: 6rem 0 2rem 2.5rem;
+    padding: 4rem 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 .services__icon {
@@ -25,6 +29,8 @@
 }
 
 .services__button {
+    margin-top: auto;
+    background: transparent;
     color: var(--title-color);
     font-size: var(--small-font-size);
     display: inline-flex;
@@ -61,6 +67,9 @@
 
 .services__modal-content {
     width: 500px;
+    max-width: 100%;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
     position: relative;
     background-color: var(--container-color);
     padding: 4.5rem 2.5rem 2.5rem;
@@ -68,6 +77,8 @@
 }
 
 .services__modal-close {
+    background: transparent;
+    line-height: 1;
     position: absolute;
     top: 1.5rem;
     right: 1.5rem;
@@ -89,7 +100,8 @@
 
 .services__modal-description {
     font-size: var(--small-font-size);
-    padding: 0 3.5rem;
+    padding: 0;
+    line-height: 1.6;
     margin-bottom: var(--mb-2);
 }
 
@@ -99,17 +111,19 @@
 
 .services__modal-service {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     column-gap: .5rem;
 }
 
 .services__modal-icon {
+    flex-shrink: 0;
     color: var(--title-color);
     font-size: 1.1rem;
 }
 
 .services__modal-info {
     font-size: var(--small-font-size);
+    line-height: 1.6;
 }
 
 /* Active Modal */
@@ -119,17 +133,10 @@
 }
 
 /*=============== BREAKPOINTS ===============*/
-/* For large devices */
-@media screen and (max-width: 992px) {
-    .services__container {
-        grid-template-columns: repeat(3, 218px);
-    }
-}
-
 /* For medium devices */
 @media screen and (max-width: 768px) {
     .services__container {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .services__content {
@@ -142,6 +149,10 @@
 }
 
 @media screen and (max-width: 576px) {
+    .services__container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .services__modal-content {
         padding: 4.5rem 1.5rem 2.5rem;
     }
@@ -151,13 +162,3 @@
     }
 }
 
-/* For small devices */
-@media screen and (max-width: 350px) {
-    .services__container {
-        grid-template-columns: max-content;
-    }
-
-    .services__content {
-        padding-right: 6rem;
-    }
-}

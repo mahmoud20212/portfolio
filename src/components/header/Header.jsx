@@ -1,115 +1,92 @@
-import { useState } from 'react'
-import './header.css'
+import { useTranslation } from "react-i18next";
+import { useEffect, useRef, useState } from "react";
+import "./header.css";
+
+const links = [
+  ["#home", "Home", "estate"],
+  ["#about", "About", "user"],
+  ["#skills", "Skills", "file"],
+  ["#services", "Services", "briefcase-alt"],
+  ["#portfolio", "Portfolio", "scenery"],
+  ["#contact", "Contact", "message"],
+];
 
 const Header = () => {
-    /*=============== Change Background Hrader ===============*/
-    window.addEventListener('scroll', () => {
-        const header = document.querySelector('.header');
-        // when the scroll is higher than 200 view height, add the scroll-header class to a header tag
-        if (window.scrollY >= 80) {
-            header.classList.add('scroll-header');
-        } else {
-            header.classList.remove('scroll-header');
-        }
-    });
+  const { t, i18n } = useTranslation();
+  const [isOpen, setOpen] = useState(false);
+  const [activeNav, setActiveNav] = useState("#home");
+  const header = useRef(null);
+  const menu = useRef(null);
+  const toggle = useRef(null);
 
-    /*=============== Toggle Menu ===============*/
-    const [Toggle, showMenu] = useState(false);
-    const [activeNav, setActiveNav] = useState("#home")
-    
-    return (
-        <header className='header'>
-            <nav className="nav container">
-                <a href="#" className="nav__logo">Mahmoud</a>
-                
-                <div className={Toggle ? "nav__menu show-menu" : "nav__menu"}>
-                    <ul className="nav__list grid">
-                        <li className="nav__item">
-                            <a
-                                href="#home"
-                                onClick={() => setActiveNav('#home')}
-                                className={
-                                    activeNav === "#home"
-                                    ? "nav__link active-link"
-                                    : "nav__link"
-                                }
-                            >
-                                <i className="uil uil-estate nav__icon"></i> Home
-                            </a>
-                        </li>
-                        <li className="nav__item">
-                            <a 
-                                href="#about"
-                                onClick={() => setActiveNav('#about')}
-                                className={
-                                    activeNav === "#about"
-                                    ? "nav__link active-link"
-                                    : "nav__link"
-                                }
-                            >
-                                <i className="uil uil-user nav__icon"></i> About
-                            </a>
-                        </li>
-                        <li className="nav__item">
-                            <a 
-                                href="#skills"
-                                onClick={() => setActiveNav('#skills')}
-                                className={
-                                    activeNav === "#skills"
-                                    ? "nav__link active-link"
-                                    : "nav__link"
-                                }
-                            >
-                                <i className="uil uil-file nav__icon"></i> Skills
-                            </a>
-                        </li>
-                        <li className="nav__item">
-                            <a 
-                                href="#services"
-                                onClick={() => setActiveNav('#services')}
-                                className={
-                                    activeNav === "#services"
-                                    ? "nav__link active-link"
-                                    : "nav__link"
-                                }
-                            >
-                                <i className="uil uil-briefcase-alt nav__icon"></i> Services
-                            </a>
-                        </li>
-                        <li className="nav__item">
-                            <a 
-                                href="#portfolio"
-                                onClick={() => setActiveNav('#portfolio')}
-                                className={
-                                    activeNav === "#portfolio"
-                                    ? "nav__link active-link"
-                                    : "nav__link"
-                                }
-                            >
-                                <i className="uil uil-scenery nav__icon"></i> Portfolio
-                            </a>
-                        </li>
-                        <li className="nav__item">
-                            <a 
-                                href="#contact"
-                                onClick={() => setActiveNav('#contact')}
-                                className={
-                                    activeNav === "#contact"
-                                    ? "nav__link active-link"
-                                    : "nav__link"
-                                }>
-                                <i className="uil uil-message nav__icon"></i> Contact
-                            </a>
-                        </li>
-                    </ul>
-                    <i className='uil uil-times nav__close' onClick={() => showMenu(!Toggle)}></i>
-                </div>
-                <div className="nav__toggle" onClick={() => showMenu(!Toggle)}>
-                    <i className="uil uil-apps"></i>
-                </div>
-            </nav>
-        </header>
-    )
-}
+  useEffect(() => {
+    const updateShadow = () => header.current.classList.toggle("scroll-header", window.scrollY >= 80);
+    updateShadow();
+    window.addEventListener("scroll", updateShadow, { passive: true });
+    return () => window.removeEventListener("scroll", updateShadow);
+  }, [isOpen]);
 
-export default Header
+  useEffect(() => {
+    if (!isOpen) return;
+    const desktop = window.matchMedia("(min-width: 769px)");
+    const close = () => setOpen(false);
+    const outside = event => {
+      if (!header.current.contains(event.target)) close();
+    };
+    menu.current.querySelector("a").focus({ preventScroll: true });
+    document.addEventListener("pointerdown", outside);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      desktop.removeEventListener("change", close);
+    };
+  }, [isOpen]);
+
+  const closeMenu = () => {
+    setOpen(false);
+    requestAnimationFrame(() => toggle.current?.focus({ preventScroll: true }));
+  };
+
+  const navigate = href => {
+    setActiveNav(href);
+    setOpen(false);
+  };
+
+  return (
+    <header ref={header} className={isOpen ? "header header--menu-open" : "header"}>
+      <nav className="nav container" onKeyDown={event => {
+        if (isOpen && event.key === "Escape") closeMenu();
+      }}>
+        <a href="#home" className="nav__logo" onClick={() => navigate("#home")}>{t("Mahmoud Ouda")}</a>
+        <div ref={menu} id="nav-menu" className={isOpen ? "nav__menu show-menu" : "nav__menu"}>
+          <ul className="nav__list grid">
+            {links.map(([href, label, icon]) => (
+              <li className="nav__item" key={href}>
+                <a href={href} onClick={() => navigate(href)}
+                  className={activeNav === href ? "nav__link active-link" : "nav__link"}>
+                  <i className={"uil uil-" + icon + " nav__icon"} aria-hidden="true" />
+                  {t(label)}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <button type="button" className="nav__close" aria-label={t("Close menu")} onClick={closeMenu}>
+            <i className="uil uil-times" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="nav__actions">
+          <button type="button" className="nav__language" onClick={() => i18n.changeLanguage(i18n.resolvedLanguage === 'ar' ? 'en' : 'ar')} aria-label={t(i18n.resolvedLanguage === 'ar' ? 'Switch to English' : 'Switch to Arabic')} lang={i18n.resolvedLanguage === 'ar' ? 'en' : 'ar'}>
+          <i className="uil uil-globe" aria-hidden="true"></i>
+          {i18n.resolvedLanguage === 'ar' ? 'EN' : 'العربية'}
+          </button>
+          <button ref={toggle} type="button" className="nav__toggle" aria-controls="nav-menu"
+            aria-expanded={isOpen} aria-label={t("Open menu")} onClick={() => setOpen(true)}>
+            <i className="uil uil-apps" aria-hidden="true" />
+          </button>
+        </div>
+      </nav>
+    </header>
+  );
+};
+
+export default Header;

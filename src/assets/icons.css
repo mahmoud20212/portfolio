@@ -1,0 +1,53 @@
+/* Only the SVGs used by the portfolio, colored with the surrounding text. */
+.uil, .bx {
+    display: inline-block;
+    line-height: 1;
+    font-style: normal;
+}
+
+.uil::before, .bx::before {
+    content: "";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    background-color: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.bx-award { --icon: url("./icons/bx-award.svg"); }
+.bx-badge-check { --icon: url("./icons/bx-badge-check.svg"); }
+.bx-briefcase { --icon: url("./icons/bx-briefcase.svg"); }
+.bx-check-circle { --icon: url("./icons/bx-check-circle.svg"); }
+.bx-error-circle { --icon: url("./icons/bx-error-circle.svg"); }
+.bx-link-external { --icon: url("./icons/bx-link-external.svg"); }
+.bx-mail-send { --icon: url("./icons/bx-mail-send.svg"); }
+.bx-right-arrow-alt { --icon: url("./icons/bx-right-arrow-alt.svg"); }
+.bx-support { --icon: url("./icons/bx-support.svg"); }
+.bxl-whatsapp { --icon: url("./icons/bxl-whatsapp.svg"); }
+.bxs-star { --icon: url("./icons/bxs-star.svg"); }
+.uil-angle-down { --icon: url("./icons/uil-angle-down.svg"); }
+.uil-angle-left { --icon: url("./icons/uil-angle-left.svg"); }
+.uil-angle-right { --icon: url("./icons/uil-angle-right.svg"); }
+.uil-apps { --icon: url("./icons/uil-apps.svg"); }
+.uil-arrow { --icon: url("./icons/uil-arrow.svg"); }
+.uil-arrow-down { --icon: url("./icons/uil-arrow-down.svg"); }
+.uil-arrow-right { --icon: url("./icons/uil-arrow-right.svg"); }
+.uil-arrow-up { --icon: url("./icons/uil-arrow-up.svg"); }
+.uil-briefcase-alt { --icon: url("./icons/uil-briefcase-alt.svg"); }
+.uil-calendar-alt { --icon: url("./icons/uil-calendar-alt.svg"); }
+.uil-check-circle { --icon: url("./icons/uil-check-circle.svg"); }
+.uil-estate { --icon: url("./icons/uil-estate.svg"); }
+.uil-file { --icon: url("./icons/uil-file.svg"); }
+.uil-github-alt { --icon: url("./icons/uil-github-alt.svg"); }
+.uil-globe { --icon: url("./icons/uil-globe.svg"); }
+.uil-graduation-cap { --icon: url("./icons/uil-graduation-cap.svg"); }
+.uil-instagram { --icon: url("./icons/uil-instagram.svg"); }
+.uil-linkedin-alt { --icon: url("./icons/uil-linkedin-alt.svg"); }
+.uil-message { --icon: url("./icons/uil-message.svg"); }
+.uil-robot { --icon: url("./icons/uil-robot.svg"); }
+.uil-scenery { --icon: url("./icons/uil-scenery.svg"); }
+.uil-times { --icon: url("./icons/uil-times.svg"); }
+.uil-user { --icon: url("./icons/uil-user.svg"); }
+.uil-video { --icon: url("./icons/uil-video.svg"); }

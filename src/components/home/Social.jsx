@@ -1,17 +1,18 @@
-const Social = () => {
-    return (
-        <div className="home__social">
-            <a href="#" rel="noreferrer" className="home__social-icon">
-                <i className="uil uil-instagram"></i>
+const profiles = [
+    { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/mahmoud_.dev/" },
+    { name: "LinkedIn", icon: "linkedin-alt", url: "https://www.linkedin.com/in/mahmoud-ouda-it/" },
+    { name: "GitHub", icon: "github-alt", url: "https://github.com/mahmoud20212" },
+];
+
+const Social = () => (
+    <>
+        {profiles.map(({ name, icon, url }) => (
+            <a key={name} href={url} target="_blank" rel="noopener noreferrer"
+                aria-label={name}>
+                <i className={"uil uil-" + icon} aria-hidden="true" />
             </a>
-            <a href="#" className="home__social-icon">
-                <i className="uil uil-dribbble"></i>
-            </a>
-            <a href="https://github.com/mahmoud20212" rel="noreferrer" className="home__social-icon" target="_blank">
-                <i className="uil uil-github-alt"></i>
-            </a>
-        </div>
-    )
-}
+        ))}
+    </>
+);
 
 export default Social;

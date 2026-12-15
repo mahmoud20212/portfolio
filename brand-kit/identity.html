@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محمود عودة | دليل الهوية البصرية</title>
+<style>
+@font-face{font-family:Manrope;src:url(fonts/manrope.woff2);font-weight:200 800}
+@font-face{font-family:Cairo;src:url(fonts/cairo.woff2);font-weight:200 1000}
+*{box-sizing:border-box}
+:root{--ink:#181816;--paper:#f8f7f2;--signal:#ff542b;--dark:#ba3515}
+body{background:var(--paper);margin:0;color:var(--ink);font:500 17px/1.7 Cairo,Manrope,sans-serif}
+main{max-width:1160px;width:90%;margin:auto;padding:42px 0}
+header,.row,.colors,.brand{display:flex;gap:18px;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid #cccac3;padding-bottom:20px}
+header img{width:94px}
+h1,h2,p{margin:0}
+h1{font-size:28px}h2{font-size:24px}
+section{margin-top:38px}
+section p{max-width:76ch;color:#504e49;margin:6px 0 18px}
+.row>*{flex:1}
+.brand{justify-content:center;background:white;border-radius:16px;aspect-ratio:2;overflow:hidden}
+.brand img{width:56%}
+.dark{background:var(--ink);color:var(--paper)}
+.hot{background:var(--signal)}
+.colors{margin-top:14px;align-items:stretch}
+.colors div{border-radius:14px;flex:1;padding:16px;text-align:left;border:1px solid #18181610;font:700 18px Manrope,sans-serif}
+.colors b{display:block;margin-bottom:24px;font-size:15px}
+.english{font:800 clamp(32px,4.3vw,64px)/1.25 Manrope,sans-serif;letter-spacing:-.065em}
+.arabic{font-weight:850;font-size:clamp(32px,4.3vw,64px);line-height:1.4}
+small{font:600 16px Manrope,sans-serif;display:block;margin-top:4px}
+.type{padding:26px 0;border-block:1px solid #d0cec7}
+strong{color:var(--dark)}
+.banner{width:100%;display:block}
+@media(max-width:660px){.row,.colors{display:grid;grid-template-columns:1fr 1fr;gap:10px}.brand:first-child,.type>*{grid-column:1/-1}h1{font-size:21px}header img{width:69px}.colors div{font-size:14px}.type{gap:22px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>محمود عودة · الهوية البصرية</h1><img alt="MO" src="mahmoud-ouda.svg"></header>
+<section>
+<h2>الشعار</h2>
+<p>يجمع الشعار الحرفين الأولين من الاسم بالإنجليزية. تتحوّل النقطة البرتقالية إلى كوكب صغير يدور حول الصورة في الموقع. استخدم النسخة الفاتحة على الأسطح الداكنة، والأسود الموحّد على البرتقالي.</p>
+<div class="row" dir="ltr">
+<div class="brand"><img src="mahmoud-ouda.svg" alt="الشعار الرئيسي"></div>
+<div class="brand dark"><img src="mahmoud-ouda-inverse.svg" alt="الشعار الفاتح"></div>
+<div class="brand hot"><img src="mahmoud-ouda-mono.svg" alt="الشعار بلون واحد"></div>
+</div>
+<p>اترك حول الشعار مساحة تعادل قطر النقطة على الأقل. حافظ على نسبه وميله، واستخدم رمز الحرف المفرد للأيقونات الصغيرة.</p>
+</section>
+<section><h2>الألوان</h2>
+<div dir="ltr" class="colors">
+<div class="dark"><b>Ink</b>#181816</div>
+<div><b>Paper</b>#F8F7F2</div>
+<div class="hot"><b>Orbit</b>#FF542B</div>
+<div style="background:var(--dark);color:white"><b>Rust</b>#BA3515</div>
+</div>
+<p>الأسود للعناوين، والعاجي للخلفيات. استخدم البرتقالي للحركة والتفاصيل، واللون الأغمق للروابط والنصوص الصغيرة على الخلفية الفاتحة.</p>
+</section>
+<section class="row type" dir="ltr">
+<div><div class="english">Mahmoud Ouda<strong>.</strong></div><small>Manrope · 500 / 700 / 800</small></div>
+<div dir="rtl"><div class="arabic">محمود عودة<strong>.</strong></div><small dir="ltr" style="text-align:right">Cairo · 500 / 700 / 800</small></div>
+</section>
+<section><img class="banner" src="linkedin-cover.png" alt="غلاف لينكدإن"></section>
+</main></body></html>
