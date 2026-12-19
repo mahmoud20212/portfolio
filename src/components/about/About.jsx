@@ -3,7 +3,6 @@ import { useState } from "react";
 import "./about.css";
 import AboutImg from "../../assets/image/about.webp";
 import AboutSmall from "../../assets/image/about-small.webp";
-import CV from "../../assets/pdf/Mahmoud_Ouda_CV.pdf";
 import Info from "./info";
 const About = () => {
   const {
@@ -49,7 +48,7 @@ const About = () => {
                         <i className="uil uil-angle-down about__toggle-icon" aria-hidden="true"></i>
                     </button>
                     </div>
-                    <a href={CV} download="Mahmoud_Ouda_CV.pdf" className="button button--flex">{t("Download CV")}
+                    <a href="#" aria-disabled="true" onClick={(event) => event.preventDefault()} style={{ cursor: "not-allowed", opacity: 0.6 }} className="button button--flex">{t("Download CV")}
 
             <svg className="button__icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
               

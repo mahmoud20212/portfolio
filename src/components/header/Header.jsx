@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import "./header.css";
+import mark from "../../assets/mo.svg";
 
 const links = [
   ["#home", "Home", "estate"],
@@ -57,7 +58,9 @@ const Header = () => {
       <nav className="nav container" onKeyDown={event => {
         if (isOpen && event.key === "Escape") closeMenu();
       }}>
-        <a href="#home" className="nav__logo" onClick={() => navigate("#home")}>{t("Mahmoud Ouda")}</a>
+        <a href="#home" className="nav__logo" onClick={() => navigate("#home")}>
+          <img src={mark} width="64" height="38" alt={t("Mahmoud Ouda")} />
+        </a>
         <div ref={menu} id="nav-menu" className={isOpen ? "nav__menu show-menu" : "nav__menu"}>
           <ul className="nav__list grid">
             {links.map(([href, label, icon]) => (

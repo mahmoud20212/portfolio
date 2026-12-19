@@ -7,16 +7,21 @@
     padding: 2rem 0 6rem;
 }
 
-.footer__title,
 .footer__link {
     color: var(--title-color);
 }
 
 .footer__title {
-    font-size: 2em;
-    font-weight: var(--font-semi-bold);
-    text-align: center;
+    display: block;
+    width: min(100%, 340px);
+    margin-inline: auto;
     margin-bottom: var(--mb-2);
+}
+
+.footer__title img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .footer__link {

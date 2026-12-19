@@ -1,4 +1,5 @@
 import Social from "../home/Social";
+import logo from "../../intro.svg";
 import { useTranslation } from "react-i18next";
 import "./footer.css";
 const Footer = () => {
@@ -7,7 +8,9 @@ const Footer = () => {
   } = useTranslation();
   return <footer className="footer">
             <div className="footer__container container">
-                <p className="footer__title">{t("Mahmoud Ouda")}</p>
+                <a className="footer__title" href="#home" aria-label={t("Home")}>
+                    <img src={logo} width="4249" height="865" alt={t("Mahmoud Ouda")} />
+                </a>
                 <ul className="footer__list">
                     <li>
                         <a href="#about" className="footer__link">{t("About")}</a>

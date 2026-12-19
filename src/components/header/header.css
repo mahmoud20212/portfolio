@@ -21,6 +21,18 @@
     font-weight: var(--font-medium);
 }
 
+.nav__logo {
+    display: grid;
+    align-items: center;
+    min-height: 44px;
+}
+
+.nav__logo img {
+    display: block;
+    width: clamp(50px, 7vw, 64px);
+    height: auto;
+}
+
 .nav__list {
     display: flex;
     column-gap: 2rem;

@@ -21,4 +21,19 @@ const inlineIcons = {
 
 export default defineConfig({
   plugins: [react(), inlineIcons],
+  server: {
+    proxy: {
+      '^/api/portfolio-chat$': {
+        target: 'https://wac-training.app.n8n.cloud',
+        changeOrigin: true,
+        rewrite: () => '/webhook/mahmoud-portfolio-chat',
+        configure(proxy) {
+          proxy.on('proxyReq', request => {
+            request.removeHeader('cookie')
+            request.removeHeader('authorization')
+          })
+        },
+      },
+    },
+  },
 })
